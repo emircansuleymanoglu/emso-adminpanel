@@ -1,0 +1,44 @@
+{
+  "products": [
+    {
+      "id": "p001",
+      "name": "Minimal Tişört",
+      "price": 399.9,
+      "currency": "TRY",
+      "tag": "Yeni",
+      "short": "Günlük kullanım için rahat kesim.",
+      "image": "assets/img/p1.svg",
+      "slug": "minimal-tisort"
+    },
+    {
+      "id": "p002",
+      "name": "Termos 500ml",
+      "price": 549.0,
+      "currency": "TRY",
+      "tag": "Popüler",
+      "short": "Sıcak/soğuk 12 saate kadar.",
+      "image": "assets/img/p2.svg",
+      "slug": "termos-500ml"
+    },
+    {
+      "id": "p003",
+      "name": "Laptop Standı",
+      "price": 799.0,
+      "currency": "TRY",
+      "tag": "İndirim",
+      "short": "Ergonomi için yükseltici stand.",
+      "image": "assets/img/p3.svg",
+      "slug": "laptop-stand"
+    },
+    {
+      "id": "p004",
+      "name": "Kanvas Çanta",
+      "price": 299.0,
+      "currency": "TRY",
+      "tag": "Sürdürülebilir",
+      "short": "Güçlü dikiş, geniş iç hacim.",
+      "image": "assets/img/p4.svg",
+      "slug": "kanvas-canta"
+    }
+  ]
+}

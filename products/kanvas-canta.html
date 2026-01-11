@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kanvas Çanta • Test Mağaza</title>
+  <meta name="description" content="Ücretsiz demo mağaza sitesi (test). Sonra e-ticarete çevrilebilir.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/assets/img/logo.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="/">
+          <img src="/assets/img/logo.svg" alt="Logo" />
+          <div>
+            <div class="title">Test Mağaza</div>
+            <div class="small">Demo • Ücretsiz yayın</div>
+          </div>
+        </a>
+        <div class="navlinks">
+          <a class="btn" href="/#urunler">Ürünler</a>
+          <a class="btn" href="/about.html">Hakkında</a>
+          <a class="btn" href="/contact.html">İletişim</a>
+          <button class="btn primary" id="openCart" type="button">🛒 Sepet <b id="cartCount">0</b></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  
+<main class="section">
+  <div class="container" id="productHost" data-slug="kanvas-canta">
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div>
+        <div class="badge"><span>🏷️</span> <b id="productTag">Etiket</b></div>
+        <h1 class="h2" style="font-size:30px;margin-top:10px" id="productName">Ürün</h1>
+        <div class="small" id="productDesc">Açıklama</div>
+      </div>
+      <a class="btn" href="/products.html">← Ürünler</a>
+    </div>
+
+    <div class="grid" style="margin-top:14px">
+      <div class="col-8">
+        <div class="card" style="overflow:hidden">
+          <img id="productImg" src="/assets/img/p1.svg" alt="Ürün görseli" style="width:100%;display:block;aspect-ratio:3/2;object-fit:cover">
+        </div>
+        <div class="card pad" style="margin-top:14px">
+          <h2 class="h2">Detay</h2>
+          <p class="lead">Bu sayfa JSON’dan besleniyor. E‑ticarete geçince burayı WooCommerce ürün detayına çevirebilirsin.</p>
+          <ul class="small" style="margin:0;padding-left:18px;line-height:1.7">
+            <li>Stok/variyant yok (demo)</li>
+            <li>Ödeme yok (demo)</li>
+            <li>Sepet localStorage ile çalışır</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-4">
+        <div class="card pad">
+          <div class="small">Fiyat</div>
+          <div style="font-weight:900;font-size:28px;margin:6px 0" id="productPrice">₺0,00</div>
+          <div class="row">
+            <button class="btn primary" id="addToCart" type="button">Sepete Ekle</button>
+            <button class="btn" type="button" onclick="document.getElementById('openCart').click()">Sepeti Aç</button>
+          </div>
+          <hr class="sep">
+          <div class="small">Demo checkout: ödeme entegrasyonu sonra.</div>
+        </div>
+
+        <div class="card pad" style="margin-top:14px">
+          <h2 class="h2">Teslimat</h2>
+          <p class="small">Bu bölüm tamamen örnektir. Kargo/teslimat metnini sonra düzenlersin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <div style="font-weight:900;color:#e5e7eb">Test Mağaza</div>
+          <div class="small">Bu site bir demo/test şablonudur. Ödeme yoktur.</div>
+        </div>
+        <div class="row">
+          <a class="btn" href="/privacy.html">Gizlilik</a>
+          <a class="btn" href="/terms.html">Şartlar</a>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="small">© 2026 • Statik yayın: Netlify / GitHub Pages • DNS: Cloudflare</div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="drawerOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:79"></div>
+  <aside id="cartDrawer" class="drawer">
+    <div class="card inner">
+      <div class="drawerhead">
+        <div style="font-weight:900">Sepet</div>
+        <button class="btn" id="closeCart" type="button">Kapat</button>
+      </div>
+      <div class="drawerbody" id="cartBody"></div>
+      <div class="drawerfoot">
+        <div>
+          <div class="small">Toplam</div>
+          <div style="font-weight:900" id="cartTotal">₺0,00</div>
+        </div>
+        <div class="row">
+          <button class="btn" id="clearCart" type="button">Temizle</button>
+          <button class="btn primary" id="checkoutBtn" type="button">Ödeme (Demo)</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // overlay sync with drawer open state
+    const drawer = document.getElementById('cartDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+    const syncOverlay = () => {
+      const open = drawer?.classList.contains('open');
+      if(!overlay) return;
+      overlay.style.opacity = open ? '1' : '0';
+      overlay.style.pointerEvents = open ? 'auto' : 'none';
+    };
+    const obs = new MutationObserver(syncOverlay);
+    if(drawer) obs.observe(drawer, { attributes:true, attributeFilter:['class'] });
+  </script>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+site_url: "/"
+logo_url: "/assets/img/logo.svg"
+
+locale: "tr"
+
+collections:
+  - name: "products"
+    label: "Ürünler"
+    format: "json"
+    file: "assets/products.json"
+    extension: "json"
+    editor:
+      preview: false
+    fields:
+      - label: "Ürün Listesi"
+        name: "products"
+        widget: "list"
+        summary: "{{fields.name}} • {{fields.price}} {{fields.currency}}"
+        fields:
+          - { label: "ID", name: "id", widget: "string" }
+          - { label: "Ad", name: "name", widget: "string" }
+          - { label: "Fiyat", name: "price", widget: "number", value_type: "float", min: 0 }
+          - { label: "Para Birimi", name: "currency", widget: "select", options: ["EUR","TRY","USD"] }
+          - { label: "Etiket", name: "tag", widget: "string", required: false }
+          - { label: "Kısa Açıklama", name: "short", widget: "string", required: false }
+          - { label: "Görsel", name: "image", widget: "image", required: false }
+          - { label: "Slug", name: "slug", widget: "string" }
+
+  - name: "pages"
+    label: "Sayfalar"
+    label_singular: "Sayfa"
+    editor:
+      preview: false
+    files:
+      - label: "Anasayfa"
+        name: "index"
+        file: "index.html"
+        fields:
+          - { label: "HTML", name: "body", widget: "text" }
+
+      - label: "Ürünler Sayfası"
+        name: "products_page"
+        file: "products.html"
+        fields:
+          - { label: "HTML", name: "body", widget: "text" }
+
+      - label: "Hakkında"
+        name: "about"
+        file: "about.html"
+        fields:
+          - { label: "HTML", name: "body", widget: "text" }
+
+      - label: "İletişim"
+        name: "contact"
+        file: "contact.html"
+        fields:
+          - { label: "HTML", name: "body", widget: "text" }
+
+      - label: "Gizlilik"
+        name: "privacy"
+        file: "privacy.html"
+        fields:
+          - { label: "HTML", name: "body", widget: "text" }
+
+      - label: "Şartlar"
+        name: "terms"
+        file: "terms.html"
+        fields:
+          - { label: "HTML", name: "body", widget: "text" }
+
+  - name: "theme"
+    label: "Tasarım"
+    editor:
+      preview: false
+    files:
+      - label: "CSS (styles.css)"
+        name: "styles"
+        file: "assets/css/styles.css"
+        fields:
+          - { label: "CSS", name: "body", widget: "text" }
+
+      - label: "JS (app.js)"
+        name: "app"
+        file: "assets/js/app.js"
+        fields:
+          - { label: "JavaScript", name: "body", widget: "text" }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin • Emoyner</title>
+
+    <!-- Netlify Identity (login) -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+    <style>
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+      .topbar { padding: 10px 14px; border-bottom: 1px solid #e5e7eb; background: #0b1220; color: #fff; }
+      .topbar small { opacity: .8; }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div><strong>Emoyner Admin</strong> <small>• Ürün, görsel ve sayfa yönetimi</small></div>
+    </div>
+
+    <!-- Decap CMS mounts here -->
+    <script src="https://unpkg.com/decap-cms@^3/dist/decap-cms.js"></script>
+
+    <script>
+      // Optional: open login modal automatically if not logged in.
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on("init", user => {
+          if (!user) {
+            // Uncomment if you want auto-open:
+            // window.netlifyIdentity.open();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

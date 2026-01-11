@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İletişim • Test Mağaza</title>
+  <meta name="description" content="Ücretsiz demo mağaza sitesi (test). Sonra e-ticarete çevrilebilir.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/assets/img/logo.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="/">
+          <img src="/assets/img/logo.svg" alt="Logo" />
+          <div>
+            <div class="title">Test Mağaza</div>
+            <div class="small">Demo • Ücretsiz yayın</div>
+          </div>
+        </a>
+        <div class="navlinks">
+          <a class="btn" href="/#urunler">Ürünler</a>
+          <a class="btn" href="/about.html">Hakkında</a>
+          <a class="btn" href="/contact.html">İletişim</a>
+          <button class="btn primary" id="openCart" type="button">🛒 Sepet <b id="cartCount">0</b></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  
+<main class="section">
+  <div class="container grid">
+    <div class="col-8">
+      <div class="card pad">
+        <h1 class="h2" style="font-size:30px">İletişim</h1>
+        <p class="lead">Netlify kullanırsan bu form <b>ücretsiz</b> çalışır (Netlify Forms). GitHub Pages’te form için harici servis gerekir.</p>
+
+        <!-- Netlify Forms: works when deployed on Netlify -->
+        <form name="contact" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="contact">
+          <label class="small">Ad Soyad</label>
+          <input class="input" name="name" required placeholder="Adın" />
+          <div style="height:10px"></div>
+
+          <label class="small">E-posta</label>
+          <input class="input" type="email" name="email" required placeholder="mail@ornek.com" />
+          <div style="height:10px"></div>
+
+          <label class="small">Mesaj</label>
+          <textarea class="input" name="message" rows="6" required placeholder="Mesajın..."></textarea>
+          <div style="height:12px"></div>
+
+          <button class="btn primary" type="submit">Gönder</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-4">
+      <div class="card pad">
+        <h2 class="h2">Not</h2>
+        <p class="small">Demo amaçlı. Gerçek e-ticarete geçince KVKK/GDPR metinleri ve şirket bilgilerini ekle.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <div style="font-weight:900;color:#e5e7eb">Test Mağaza</div>
+          <div class="small">Bu site bir demo/test şablonudur. Ödeme yoktur.</div>
+        </div>
+        <div class="row">
+          <a class="btn" href="/privacy.html">Gizlilik</a>
+          <a class="btn" href="/terms.html">Şartlar</a>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="small">© 2026 • Statik yayın: Netlify / GitHub Pages • DNS: Cloudflare</div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="drawerOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:79"></div>
+  <aside id="cartDrawer" class="drawer">
+    <div class="card inner">
+      <div class="drawerhead">
+        <div style="font-weight:900">Sepet</div>
+        <button class="btn" id="closeCart" type="button">Kapat</button>
+      </div>
+      <div class="drawerbody" id="cartBody"></div>
+      <div class="drawerfoot">
+        <div>
+          <div class="small">Toplam</div>
+          <div style="font-weight:900" id="cartTotal">₺0,00</div>
+        </div>
+        <div class="row">
+          <button class="btn" id="clearCart" type="button">Temizle</button>
+          <button class="btn primary" id="checkoutBtn" type="button">Ödeme (Demo)</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // overlay sync with drawer open state
+    const drawer = document.getElementById('cartDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+    const syncOverlay = () => {
+      const open = drawer?.classList.contains('open');
+      if(!overlay) return;
+      overlay.style.opacity = open ? '1' : '0';
+      overlay.style.pointerEvents = open ? 'auto' : 'none';
+    };
+    const obs = new MutationObserver(syncOverlay);
+    if(drawer) obs.observe(drawer, { attributes:true, attributeFilter:['class'] });
+  </script>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>
